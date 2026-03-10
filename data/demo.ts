@@ -56,6 +56,7 @@ export const DEMO_LISTINGS: Listing[] = [
 export const EMPTY_FORM: Omit<Listing, "id" | "postedAt" | "postedBy"> = {
   title: "",
   campus: "UMN",
+  location: "",
   rent: 700,
   startDate: "",
   endDate: "",

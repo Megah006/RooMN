@@ -2,6 +2,7 @@ export interface Listing {
   id: string;
   title: string;
   campus: string;
+  location?: string;
   rent: number;
   startDate: string;
   endDate?: string;

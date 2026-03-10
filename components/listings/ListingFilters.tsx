@@ -1,7 +1,7 @@
 import { Input } from "../ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import { Button } from "../ui/button";
-import { Filter } from "lucide-react";
+import { Search, MapPin, DollarSign, Home, X } from "lucide-react";
 
 type Props = {
   query: string; setQuery: (v: string) => void;
@@ -13,47 +13,86 @@ type Props = {
 export default function ListingFilters({
   query, setQuery, campus, setCampus, maxRent, setMaxRent, roomType, setRoomType,
 }: Props) {
+  const hasFilters = query || campus !== "UMN" || maxRent || roomType;
+
+  const clearFilters = () => {
+    setQuery("");
+    setCampus("UMN");
+    setMaxRent("");
+    setRoomType("");
+  };
+
   return (
-    <div className="grid md:grid-cols-4 gap-3 items-end">
-      <div className="md:col-span-2">
-        <label className="text-sm font-medium">Search</label>
-        <div className="flex gap-2 mt-1">
+    <div className="rounded-xl border bg-muted/30 p-4 shadow-sm mb-6">
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">Filter Listings</h3>
+        {hasFilters && (
+          <Button variant="ghost" size="sm" onClick={clearFilters} className="text-xs">
+            <X className="w-3 h-3 mr-1" />
+            Clear all
+          </Button>
+        )}
+      </div>
+      
+      <div className="grid md:grid-cols-4 gap-4">
+        <div>
+          <label className="text-sm font-medium flex items-center gap-1.5 mb-2">
+            <Search className="w-3.5 h-3.5 text-muted-foreground" />
+            Search
+          </label>
           <Input
-            placeholder="Search by keywords (e.g., furnished, quiet, pets)"
+            placeholder="Keywords..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          <Button variant="secondary"><Filter className="w-4 h-4" /></Button>
         </div>
-      </div>
 
-      <div>
-        <label className="text-sm font-medium">Campus</label>
-        <Select value={campus} onValueChange={setCampus}>
-          <SelectTrigger className="mt-1"><SelectValue placeholder="Select campus" /></SelectTrigger>
-          <SelectContent>
-            <SelectItem value="UMN">UMN</SelectItem>
-            <SelectItem value="UMich">UMich</SelectItem>
-            <SelectItem value="Other">Other</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
+        <div>
+          <label className="text-sm font-medium flex items-center gap-1.5 mb-2">
+            <MapPin className="w-3.5 h-3.5 text-muted-foreground" />
+            Campus
+          </label>
+          <Select value={campus} onValueChange={setCampus}>
+            <SelectTrigger><SelectValue placeholder="Select campus" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="UMN">UMN - University of Minnesota</SelectItem>
+              <SelectItem value="UMich">UMich - University of Michigan</SelectItem>
+              <SelectItem value="Other">Other</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
 
-      <div>
-        <label className="text-sm font-medium">Max rent ($/mo)</label>
-        <Input className="mt-1" placeholder="e.g., 900" value={maxRent} onChange={(e) => setMaxRent(e.target.value)} />
-      </div>
+        <div>
+          <label className="text-sm font-medium flex items-center gap-1.5 mb-2">
+            <DollarSign className="w-3.5 h-3.5 text-muted-foreground" />
+            Max Rent
+          </label>
+          <div className="relative">
+            <DollarSign className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <Input 
+              className="pl-9" 
+              placeholder="e.g., 900" 
+              type="number"
+              value={maxRent} 
+              onChange={(e) => setMaxRent(e.target.value)} 
+            />
+          </div>
+        </div>
 
-      <div>
-        <label className="text-sm font-medium">Room type</label>
-        <Select value={roomType} onValueChange={setRoomType}>
-          <SelectTrigger className="mt-1"><SelectValue placeholder="Any" /></SelectTrigger>
-          <SelectContent>
-            {["Private Room","Shared Room","Studio","1BR Sublease","Other"].map((t) => (
-              <SelectItem key={t} value={t}>{t}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <div>
+          <label className="text-sm font-medium flex items-center gap-1.5 mb-2">
+            <Home className="w-3.5 h-3.5 text-muted-foreground" />
+            Room Type
+          </label>
+          <Select value={roomType} onValueChange={setRoomType}>
+            <SelectTrigger><SelectValue placeholder="Any" /></SelectTrigger>
+            <SelectContent>
+              {["Private Room","Shared Room","Studio","1BR Sublease","Other"].map((t) => (
+                <SelectItem key={t} value={t}>{t}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
     </div>
   );
